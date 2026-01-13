@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP Bases de Données Distribuées</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        button { margin: 10px; padding: 10px 15px; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 15px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h2>TP - Bases de Données Distribuées </h2>
+    <button onclick="loadData('client')">Afficher tous les clients</button>
+    <button onclick="loadData('commande')">Afficher clients + commandes</button>
+
+    <h3>Résultat :</h3>
+    <pre id="result"></pre>
+
+    <script>
+        function loadData(action) {
+            fetch(`../index.php?action=${action}`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(err => {
+                    document.getElementById('result').textContent = "Erreur : " + err;
+                });
+        }
+    </script>
+</body>
+</html>
