@@ -30,6 +30,11 @@
             exit;
         }
 
+
+//////////////////////////////////////////////////////Rechercher si l'etudiant n'a pas ateint la limite d'emprunts
+
+
+
         // Ajouter le prêt
         $stmt = $db->prepare("
             INSERT INTO PRET_UAD (Ouvg, Etud, date_emprunt, date_retour)
@@ -58,7 +63,7 @@
         // Ré-augmenter stock
         $updateStock = $db->prepare("UPDATE OUVRAGE_UAD SET stock = stock + 1 WHERE IdOuv = ?");
         $updateStock->execute([$data["IdOuv"]]);
-
+//decrementer nombre emprunts etudiants
         echo json_encode(["message" => "Retour enregistré"]);
         exit;
     }
